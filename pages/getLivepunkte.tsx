@@ -26,7 +26,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   console.log(sonntagFromDatabase, currentHour);
   if(sonntagFromDatabase && sonntagFromDatabase.playlist.length === 100) {
     playlist = sonntagFromDatabase.playlist;
-    conaole.log("Receive from db");
+    console.log("Receive from db");
   } else if( currentHour >= 19 ) {
     playlist = await getFinalPunkte(sonntagsId);
     console.log("Got from final")
