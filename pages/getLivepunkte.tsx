@@ -15,7 +15,7 @@ export default function GetLivePunkte({playlist}: {playlist: Array<PlaylistItem>
       return <li key={index}>{position}. {artist} - {title}</li>
     })}
   </ul>
-}i
+}
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const {sonntagsId} = context.query as unknown as {sonntagsId: string};
