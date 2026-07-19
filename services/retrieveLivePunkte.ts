@@ -61,6 +61,7 @@ enum Categories {
   NIGHT = "Top100Night",
   DISKO = "Top100Disko",
   HIP_HOP = "Top100HipHop",
+  TIME = "Top100Zeit",
 }
 
 const playlistPages = new Map<string, Array<string>>();
@@ -68,6 +69,11 @@ playlistPages.set(Categories.HIP_HOP, [
   "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2026/07/260712_0900.html",
   "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2026/07/260712_1200.html",
   "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2026/07/260712_1500.html",
+]);
+playlistPages.set(Categories.TIME, [
+  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2026/07/260719_0900.html",
+  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2026/07/260719_1200.html",
+  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2026/07/260719_1500.html
 ]);
 playlistPages.set(Categories.NUR_EIN_WORT, [
   "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2025/08/250803_0900.html",
