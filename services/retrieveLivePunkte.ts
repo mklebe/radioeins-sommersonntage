@@ -60,56 +60,42 @@ enum Categories {
   FIFTIES = "Top100Fifties",
   NIGHT = "Top100Night",
   DISKO = "Top100Disko",
+  // 2026
   HIP_HOP = "Top100HipHop",
   TIME = "Top100Zeit",
+  HITS = "Top100Schlager",
+  MELANCHOLIE = "Top100Melancholie",
+  SCHAUSPIELERINNEN = "Top100Schauspielerinnen",
+  GLAMROCK = "Top100Glamrock",
+  BESTER_SONG = "Top100BesterSong",
 }
 
+const getUrlsForCategory = (day: string, month: string, year: string): Array<string> => {
+  const baseUrl = `https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/${year}/${month}/`;
+  
+  return [
+    `${baseUrl}${year}${month}${day}_0900.html`,
+    `${baseUrl}${year}${month}${day}_1200.html`,
+    `${baseUrl}${year}${month}${day}_1500.html`];
+};
+
 const playlistPages = new Map<string, Array<string>>();
-playlistPages.set(Categories.HIP_HOP, [
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2026/07/260712_0900.html",
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2026/07/260712_1200.html",
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2026/07/260712_1500.html",
-]);
-playlistPages.set(Categories.TIME, [
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2026/07/260719_0900.html",
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2026/07/260719_1200.html",
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2026/07/260719_1500.html",
-]);
-playlistPages.set(Categories.NUR_EIN_WORT, [
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2025/08/250803_0900.html",
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2025/08/250803_1200.html",
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2025/08/250803_1500.html",
-]);
-playlistPages.set(Categories.ONE_LOVE, [
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2025/07/250727_0900.html",
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2025/07/250727_1200.html",
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2025/07/250727_1500.html",
-]);
-playlistPages.set(Categories.DARKNESS, [
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2025/08/250810_0900.html",
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2025/08/250810_1200.html",
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2025/08/250810_1500.html",
-]);
-playlistPages.set(Categories.FRIEND, [
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2025/08/250817_0900.html",
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2025/08/250817_1200.html",
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2025/08/250817_1500.html",
-]);
-playlistPages.set(Categories.FIFTIES, [
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2025/08/250824_0900.html",
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2025/08/250824_1200.html",
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2025/08/250824_1500.html",
-]);
-playlistPages.set(Categories.NIGHT, [
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2025/08/250831_0900.html",
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2025/08/250831_1200.html",
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2025/08/250831_1500.html",
-]);
-playlistPages.set(Categories.DISKO, [
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2025/09/250907_0900.html",
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2025/09/250907_1200.html",
-  "https://www.radioeins.de/programm/sendungen/sondersendung/playlisten/2025/09/250907_1500.html",
-]);
+playlistPages.set(Categories.NUR_EIN_WORT, getUrlsForCategory("03", "08", "2025"));
+playlistPages.set(Categories.ONE_LOVE, getUrlsForCategory("27", "07", "2025"));
+playlistPages.set(Categories.DARKNESS, getUrlsForCategory("10", "08", "2025"));
+playlistPages.set(Categories.FRIEND, getUrlsForCategory("17", "08", "2025"));
+playlistPages.set(Categories.FIFTIES, getUrlsForCategory("24", "08", "2025"));
+playlistPages.set(Categories.NIGHT, getUrlsForCategory("31", "08", "2025"));
+playlistPages.set(Categories.DISKO, getUrlsForCategory("07", "09", "2025"));
+
+playlistPages.set(Categories.HIP_HOP, getUrlsForCategory("12", "07", "2026"));
+playlistPages.set(Categories.TIME, getUrlsForCategory("19", "07", "2026"));
+playlistPages.set(Categories.HITS, getUrlsForCategory("26", "07", "2026"));
+playlistPages.set(Categories.SCHAUSPIELERINNEN, getUrlsForCategory("02", "08", "2026"));
+playlistPages.set(Categories.GLAMROCK, getUrlsForCategory("09", "08", "2026"));
+playlistPages.set(Categories.MELANCHOLIE, getUrlsForCategory("16", "08", "2026"));
+playlistPages.set(Categories.BESTER_SONG, getUrlsForCategory("23", "08", "2026"));
+  
 const finalPlaylistPage: Map<string, string> = new Map();
 finalPlaylistPage.set(Categories.DARKNESS, "https://www.radioeins.de/musik/top_100/2025/dark-wave/our_darkness_die_top_100.html");
 finalPlaylistPage.set(Categories.ONE_LOVE, "https://www.radioeins.de/musik/top_100/2025/reggae/reggae_die_top_100.html");
@@ -118,7 +104,10 @@ finalPlaylistPage.set(Categories.FRIEND, "https://www.radioeins.de/musik/top_100
 finalPlaylistPage.set(Categories.FIFTIES, "https://www.radioeins.de/musik/top_100/2025/wort/");
 finalPlaylistPage.set(Categories.NIGHT, "https://www.radioeins.de/musik/top_100/2025/nacht/up_north_die_top_100.html");
 finalPlaylistPage.set(Categories.DISKO, "https://www.radioeins.de/musik/top_100/2025/disco/die_top_100.html");
+
 finalPlaylistPage.set(Categories.TIME, "https://www.radioeins.de/musik/top_100/2026/zeit/die_top_100.html");
+finalPlaylistPage.set(Categories.HIP_HOP, "https://www.radioeins.de/musik/top_100/2026/deutscher-hip-hop/die_top_100.html");
+finalPlaylistPage.set(Categories.HITS, "https://www.radioeins.de/musik/top_100/2026/schlager-chansons/die_top_100.html");
 
 export const getFinalPunkte = async (sonntagsId: string): Promise<Array<PlaylistSong>> => {
   const finalListUrl = finalPlaylistPage.get(sonntagsId)!;
