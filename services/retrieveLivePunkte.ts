@@ -91,7 +91,11 @@ playlistPages.set(Categories.DISKO, getUrlsForCategory("07", "09", "2025"));
 playlistPages.set(Categories.HIP_HOP, getUrlsForCategory("12", "07", "2026"));
 playlistPages.set(Categories.TIME, getUrlsForCategory("19", "07", "2026"));
 playlistPages.set(Categories.HITS, getUrlsForCategory("26", "07", "2026"));
-playlistPages.set(Categories.SCHAUSPIELERINNEN, getUrlsForCategory("02", "08", "2026"));
+playlistPages.set(Categories.SCHAUSPIELERINNEN, [
+ "https://www.radioeins.de/programm/sendungen/sendungen/376/2608/260802_sondersendung_32557.htm/musiktitel=true.html",
+ "https://www.radioeins.de/programm/sendungen/sendungen/377/2608/260802_sondersendung_32558.htm/musiktitel=true.html",
+ "https://www.radioeins.de/programm/sendungen/sendungen/378/2608/260802_sondersendung_32559.htm/musiktitel=true.html",
+]);
 playlistPages.set(Categories.GLAMROCK, getUrlsForCategory("09", "08", "2026"));
 playlistPages.set(Categories.MELANCHOLIE, getUrlsForCategory("16", "08", "2026"));
 playlistPages.set(Categories.BESTER_SONG, getUrlsForCategory("23", "08", "2026"));
