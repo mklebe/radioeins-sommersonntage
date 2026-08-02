@@ -112,6 +112,8 @@ finalPlaylistPage.set(Categories.DISKO, "https://www.radioeins.de/musik/top_100/
 finalPlaylistPage.set(Categories.TIME, "https://www.radioeins.de/musik/top_100/2026/zeit/die_top_100.html");
 finalPlaylistPage.set(Categories.HIP_HOP, "https://www.radioeins.de/musik/top_100/2026/deutscher-hip-hop/die_top_100.html");
 finalPlaylistPage.set(Categories.HITS, "https://www.radioeins.de/musik/top_100/2026/schlager-chansons/die_top_100.html");
+finalPlaylistPage.set(Categories.SCHAUSPIELERINNEN, "https://www.radioeins.de/musik/top_100/2026/singende-schauspieler-innen/die_top_100.html");
+
 
 export const getFinalPunkte = async (sonntagsId: string): Promise<Array<PlaylistSong>> => {
   const finalListUrl = finalPlaylistPage.get(sonntagsId)!;
