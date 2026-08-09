@@ -96,7 +96,11 @@ playlistPages.set(Categories.SCHAUSPIELERINNEN, [
  "https://www.radioeins.de/programm/sendungen/sendungen/377/2608/260802_sondersendung_32558.htm/musiktitel=true.html",
  "https://www.radioeins.de/programm/sendungen/sendungen/378/2608/260802_sondersendung_32559.htm/musiktitel=true.html",
 ]);
-playlistPages.set(Categories.GLAMROCK, getUrlsForCategory("09", "08", "2026"));
+playlistPages.set(Categories.GLAMROCK, [
+  "https://www.radioeins.de/programm/sendungen/sendungen/376/2608/260809_sondersendung_32625.htm/musiktitel=true.html",
+  "https://www.radioeins.de/programm/sendungen/sendungen/377/2608/260809_sondersendung_32626.htm/musiktitel=true.html",
+  "https://www.radioeins.de/programm/sendungen/sendungen/378/2608/260809_sondersendung_32627.htm/musiktitel=true.html",
+]);
 playlistPages.set(Categories.MELANCHOLIE, getUrlsForCategory("16", "08", "2026"));
 playlistPages.set(Categories.BESTER_SONG, getUrlsForCategory("23", "08", "2026"));
   
