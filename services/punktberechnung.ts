@@ -59,6 +59,10 @@ const retrieveHitsForBingofeld = (bingofeld: Array<Song>, sonntagsPlaylist: Arra
   const hitsForField: Array<TippStatus> = [];
   const {artistIndex, titleIndex} = setUpSearchIndicies(sonntagsPlaylist)
   bingofeld.forEach((song, index) => {
+    if(!song.artist || !song.title) {
+      hitsForField[index] = TippStatus.NOT_HIT;
+      return;
+    }
     const artistHits = artistIndex.search(song.artist).map(item => item.item);
     if (!artistHits) {
       hitsForField[index] = TippStatus.NOT_HIT;

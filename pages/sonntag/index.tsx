@@ -10,11 +10,12 @@ export default function SonntagPage({ sonntage, user, results }: {sonntage: Arra
       <Typography variant="h2" mb="24px">Hallo {user.name}</Typography>
       <Typography variant="h4" mb="16px">Tippabgaben</Typography>
       <Grid
-        display="grid"
-        gap={2}
+        container
+        spacing={2}
         mb="24px"
+        columns={5}
         sx={{
-          gridTemplateColumns: {
+          gridtemplatecolumns: {
             xs: '1fr',
             sm: 'repeat(3, 1fr)',
             md: 'repeat(5, 1fr)'
@@ -38,7 +39,7 @@ export default function SonntagPage({ sonntage, user, results }: {sonntage: Arra
       <Box
         display="grid"
         sx={{
-          gridTemplateColumns: {
+          gridtemplatecolumns: {
             xs: '1fr',
             sm: 'repeat(3, 1fr)',
             md: 'repeat(5, 1fr)'

@@ -3,7 +3,7 @@ import { getSonntagById, getTipp, getUserById, saveUserTipp } from "../../servic
 import Link from "next/link";
 import { SerializableSonntag, Song, SonntagsTipp, TippStatus, User } from "../../types";
 import { FormEvent, useEffect, useState } from "react";
-import { Box, Paper, Typography } from "@mui/material";
+import { Box, Grid, Paper, Typography } from "@mui/material";
 import { findDoubles } from "../../services/findDoubles";
 
 const tippStatusColorMapping = new Map<TippStatus, string>();
@@ -23,30 +23,32 @@ type BingofeldProps = {
 }
 function Bingofeld({bingofeld, selectSong, selectedSongIndex, bingofeldHits, doubleFields}: BingofeldProps) {
   return <>
-    <Box
-        display="grid"
-        gridTemplateColumns="repeat(5, 1fr)"
-        gridTemplateRows="repeat(5, 1fr)"
-        gap={2}
+    <Grid
+      container
+      columns={5}
+        spacing={2}
       >
-        <div>100 - 81</div>
-        <div>80 - 61</div>
-        <div>60 - 41</div>
-        <div>40 - 21</div>
-        <div>20 - 1</div>
+        <Grid size={1} sx={{textAlign: "center"}}>100 - 81</Grid>
+        <Grid size={1} sx={{textAlign: "center"}}>80 - 61</Grid>
+        <Grid size={1} sx={{textAlign: "center"}}>60 - 41</Grid>
+        <Grid size={1} sx={{textAlign: "center"}}>40 - 21</Grid>
+        <Grid size={1} sx={{textAlign: "center"}}>20 - 1</Grid>
         {bingofeld.map((song, index) => {
           let backgroundColor = index === selectedSongIndex ? "#ddd" : tippStatusColorMapping.get(bingofeldHits[index]);
           backgroundColor = index === 4 ? "#FFB7C5" : backgroundColor
           const boxShadow: string = doubleFields.includes(index) ? "0 0 4px red" : "";
         
-          return <Paper
-          sx={{ backgroundColor, boxShadow, cursor: "pointer", display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 1 }}
+          return <Grid size={1}
           onClick={() => selectSong(index)} key={`song_${index}`}>
+            <Paper
+            sx={{ backgroundColor, boxShadow, cursor: "pointer", display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 1 }}>
               {song.artist} - {song.title}
+
             </Paper>
+            </Grid>
           
         })}
-      </Box>
+      </Grid>
       <Typography mt="24px">Der richtige Tipp für die Nummer 1 bringt 10 Punkte extra und kann in dem Feld oben rechts (Rosa Hintergrund) angegeben werden.</Typography>
   </>
 }
@@ -111,6 +113,9 @@ export default function Overview({sonntag, user, tipp, isLocked}: OverviewProps 
   const [doubleText, setDoubleText] = useState<string|null>(doubles.doublesFound ? DOUBLE_ERROR_TEXT : null);
 
   const saveTipp = (song: Song) => {
+    song.artist = song.artist.trim();
+    song.title = song.title.trim();
+
     if(typeof songInputIndex === "number") {
       const newBingofeld = [...bingofeld];
       newBingofeld[songInputIndex] = song;

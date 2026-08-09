@@ -1,15 +1,18 @@
 import styled from '@emotion/styled';
 import { AppBar, Box, Button, Container, NoSsr, Toolbar, Typography } from '@mui/material'
-import { AppCacheProvider } from '@mui/material-nextjs/v13-pagesRouter'
 import { deleteCookie } from 'cookies-next';
 import type { AppProps } from 'next/app'
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { CacheProvider } from '@emotion/react';
+import createCache from '@emotion/cache';
 
 const StyledLink = styled(Link)`
   color: inherit;
   underline: none;
 `
+
+const cacheValue = createCache({ key: 'css', prepend: true });
  
 export default function MyApp({ Component, pageProps }: AppProps) {
   const router = useRouter();
@@ -18,8 +21,8 @@ export default function MyApp({ Component, pageProps }: AppProps) {
     router.push("/login")
   };
 
-  return <AppCacheProvider options={{ key: 'css' }} {...pageProps}>
-    <Container>
+  return <CacheProvider value={cacheValue}>
+  <Container>
       <NoSsr>
         <Box sx={{flexGrow: 1}}>
           <AppBar>
@@ -34,5 +37,5 @@ export default function MyApp({ Component, pageProps }: AppProps) {
         <Component {...pageProps} />
       </Box>
     </Container>
-  </AppCacheProvider>
+  </CacheProvider>
 }

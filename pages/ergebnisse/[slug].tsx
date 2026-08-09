@@ -30,7 +30,7 @@ type BingofeldProps = {
 function Bingofeld({bingofeld, bingofeldHits, songClicked}: BingofeldProps) {
   return <Box
       display="grid"
-      gridTemplateColumns="repeat(5, 1fr)"
+      gridtemplatecolumns="repeat(5, 1fr)"
       gap={2}
     >
       <div>100 - 81</div>
