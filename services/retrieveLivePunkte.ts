@@ -118,6 +118,8 @@ finalPlaylistPage.set(Categories.HIP_HOP, "https://www.radioeins.de/musik/top_10
 finalPlaylistPage.set(Categories.HITS, "https://www.radioeins.de/musik/top_100/2026/schlager-chansons/die_top_100.html");
 finalPlaylistPage.set(Categories.SCHAUSPIELERINNEN, "https://www.radioeins.de/musik/top_100/2026/singende-schauspieler-innen/die_top_100.html");
 finalPlaylistPage.set(Categories.GLAMROCK, "https://www.radioeins.de/musik/top_100/2026/glamrock/die_top_100.html");
+finalPlaylistPage.set(Categories.MELANCHOLIE, "https://www.radioeins.de/musik/top_100/2026/melancholie/die_top_100.html");
+finalPlaylistPage.set(Categories.BESTER_SONG, "https://www.radioeins.de/musik/top_100/2026/bester-song/die_top_100.html");
 
 
 export const getFinalPunkte = async (sonntagsId: string): Promise<Array<PlaylistSong>> => {
