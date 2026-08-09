@@ -28,30 +28,31 @@ type BingofeldProps = {
 }
 
 function Bingofeld({bingofeld, bingofeldHits, songClicked}: BingofeldProps) {
-  return <Box
-      display="grid"
-      gridtemplatecolumns="repeat(5, 1fr)"
-      gap={2}
+  return <Grid
+      columns={5}
+      container
+      spacing={2}
     >
-      <div>100 - 81</div>
-      <div>80 - 61</div>
-      <div>60 - 41</div>
-      <div>40 - 21</div>
-      <div>20 - 1</div>
+      <Grid size={1} sx={{ textAlign: "center" }}>100 - 81</Grid>
+      <Grid size={1} sx={{ textAlign: "center" }}>80 - 61</Grid>
+      <Grid size={1} sx={{ textAlign: "center" }}>60 - 41</Grid>
+      <Grid size={1} sx={{ textAlign: "center" }}>40 - 21</Grid>
+      <Grid size={1} sx={{ textAlign: "center" }}>20 - 1</Grid>
       {bingofeld.map(({artist, title}, index) => {
         const backgroundColor = tippStatusColorMapping.get(bingofeldHits[index]);
         const color = fontColorMapping.get(bingofeldHits[index])
        
-        return <Paper
-          onClick={() => songClicked(index)}
-         sx={{ backgroundColor, color, cursor: "pointer",  padding: 1 }}
-         key={`song_${index}`}>
+        return <Grid size={1} key={`song_${index}`}>
+          <Paper
+            onClick={() => songClicked(index)}
+            sx={{ backgroundColor, color, cursor: "pointer",  padding: 1 }}
+          >
             <Typography sx={{fontWeight: 700, display: "block"}}>{artist}</Typography>
             <Typography>{title}</Typography>
           </Paper>
-        
+        </Grid>
       })}
-    </Box>
+    </Grid>
 }
 
 type PlaylistProps = {
@@ -149,15 +150,15 @@ export default function Overview(
 
   return <>
       <Link href="/sonntag">Zurück zur Übersicht</Link>
-      <Typography variant="h6" mb="32px">{sonntagsName}</Typography>
+      <Typography variant="h6" sx={{mb: "32px"}}>{sonntagsName}</Typography>
       <Grid container spacing={4}>
-        {ownTipps && <Grid size={12} mb="24px">
+        {ownTipps && <Grid size={12} sx={{mb: "24px"}}>
           <Typography variant="h6">Punkte von {user.name}</Typography>
           <Typography>{userPunktzahl} Punkte</Typography>
           <Bingofeld songClicked={(index) => setJoker(index)} bingofeld={ownBingofeld} bingofeldHits={ownTippStatus} />
           <Button sx={{mt: "16px"}} variant="contained" onClick={updateLivePunkte}>Punkte aktualisieren</Button>
         </Grid>}
-        <Grid size={8} gap={2}>
+        <Grid size={8} spacing={2}>
           <Typography variant="h6">Sonntags Playliste</Typography>
           <Playlist list={sonntagPlaylist} />
         </Grid>

@@ -49,7 +49,7 @@ function Bingofeld({bingofeld, selectSong, selectedSongIndex, bingofeldHits, dou
           
         })}
       </Grid>
-      <Typography mt="24px">Der richtige Tipp für die Nummer 1 bringt 10 Punkte extra und kann in dem Feld oben rechts (Rosa Hintergrund) angegeben werden.</Typography>
+      <Typography sx={{mt: "24px"}}>Der richtige Tipp für die Nummer 1 bringt 10 Punkte extra und kann in dem Feld oben rechts (Rosa Hintergrund) angegeben werden.</Typography>
   </>
 }
 interface UpdateBingoFeldProps {
@@ -137,7 +137,7 @@ export default function Overview({sonntag, user, tipp, isLocked}: OverviewProps 
   return <>
     <Link href="/sonntag">Zurück zur Übersicht</Link>
     <Typography variant="h4">{sonntag.name}</Typography>
-    <Typography mb="24px">Um alle Felder auszufüllen brauchst du noch {bingofeld.filter(a => a.artist === "").length} Songs</Typography>
+    <Typography sx={{mb: "24px"}}>Um alle Felder auszufüllen brauchst du noch {bingofeld.filter(a => a.artist === "").length} Songs</Typography>
     {!isLocked && typeof songInputIndex === "number" &&
         <UpdateBingoFeld 
           isWinnerTipp={songInputIndex === 4}

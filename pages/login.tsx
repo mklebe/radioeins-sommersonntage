@@ -54,7 +54,7 @@ export default function Home() {
         <label htmlFor="">Benutzer ID<input name="username" type="text" onChange={(evt) => setUserId(evt.target.value)}></input></label>
         <button type="submit">Anmelden</button>
       </form>
-      <Typography mt="24px" variant="body1">{loginStateMessage}</Typography>
+      <Typography sx={{mt: "24px"}} variant="body1">{loginStateMessage}</Typography>
       {redirectCountdown !== REDIRECT_TIMEOUT_START && redirectCountdown !== 0 && <Typography>...{redirectCountdown}</Typography>}
       {redirectCountdown === 0 && <Link href="/sonntag">Weiter zum Sonntag</Link> }
     </div>

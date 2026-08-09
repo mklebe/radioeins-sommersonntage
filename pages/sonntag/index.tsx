@@ -7,14 +7,14 @@ import { Box, Card, Grid, Typography } from "@mui/material";
 export default function SonntagPage({ sonntage, user, results }: {sonntage: Array<SerializableSonntag>, user: User, results: Array<SerializableSonntag>}) {
   return (
     <div>
-      <Typography variant="h2" mb="24px">Hallo {user.name}</Typography>
-      <Typography variant="h4" mb="16px">Tippabgaben</Typography>
+      <Typography variant="h2" sx={{mb: "24px"}}>Hallo {user.name}</Typography>
+      <Typography variant="h4" sx={{mb: "16px"}}>Tippabgaben</Typography>
       <Grid
         container
         spacing={2}
-        mb="24px"
         columns={5}
         sx={{
+          mb: "24px",
           gridtemplatecolumns: {
             xs: '1fr',
             sm: 'repeat(3, 1fr)',
@@ -35,29 +35,26 @@ export default function SonntagPage({ sonntage, user, results }: {sonntage: Arra
             )
           })}
       </Grid>
-      <Typography variant="h4" mb="16px">Ergebnisse</Typography>
-      <Box
-        display="grid"
-        sx={{
-          gridtemplatecolumns: {
-            xs: '1fr',
-            sm: 'repeat(3, 1fr)',
-            md: 'repeat(5, 1fr)'
-          }
-        }}
-        gap={2}
+      <Typography variant="h4" sx={{mb: "16px"}}>Ergebnisse</Typography>
+      <Grid
+        container
+        spacing={2}
+        columns={5}
+        
       >
         {results
           .map(( {id, name} ) => {
             return (
-              <Card sx={{p: "8px"}} key={name}>
-                <Link key={id} href={`/ergebnisse/${id}`}>
-                  {name}<br /><br />
-                </Link>
-              </Card>
+              <Grid key={name} size={1}>
+                <Card sx={{p: "8px"}} >
+                  <Link key={id} href={`/ergebnisse/${id}`}>
+                    {name}<br /><br />
+                  </Link>
+                </Card>
+              </Grid>
             )
           })}
-      </Box>
+      </Grid>
     </div>
   )
 };

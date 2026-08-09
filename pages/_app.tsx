@@ -33,7 +33,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
           </AppBar>
         </Box>
       </NoSsr>
-      <Box mt="80px">
+      <Box sx={{mt: "80px"}}>
         <Component {...pageProps} />
       </Box>
     </Container>
