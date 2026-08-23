@@ -106,8 +106,12 @@ playlistPages.set(Categories.MELANCHOLIE, [
   "https://www.radioeins.de/programm/sendungen/sendungen/377/2608/260816_sondersendung_32694.htm/musiktitel=true.html",
   "https://www.radioeins.de/programm/sendungen/sendungen/378/2608/260816_sondersendung_32695.htm/musiktitel=true.html"
 ]);
-playlistPages.set(Categories.BESTER_SONG, getUrlsForCategory("23", "08", "2026"));
-  
+playlistPages.set(Categories.BESTER_SONG, [
+  "https://www.radioeins.de/programm/sendungen/sendungen/376/2608/260823_sondersendung_32761.htm/musiktitel=true.html",
+  "https://www.radioeins.de/programm/sendungen/sendungen/377/2608/260823_sondersendung_32762.htm/musiktitel=true.html",
+  "https://www.radioeins.de/programm/sendungen/sendungen/378/2608/260823_sondersendung_32763.htm/musiktitel=true.html"
+]);
+
 const finalPlaylistPage: Map<string, string> = new Map();
 finalPlaylistPage.set(Categories.DARKNESS, "https://www.radioeins.de/musik/top_100/2025/dark-wave/our_darkness_die_top_100.html");
 finalPlaylistPage.set(Categories.ONE_LOVE, "https://www.radioeins.de/musik/top_100/2025/reggae/reggae_die_top_100.html");
