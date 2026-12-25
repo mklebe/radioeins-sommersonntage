@@ -68,6 +68,7 @@ enum Categories {
   SCHAUSPIELERINNEN = "Top100Schauspielerinnen",
   GLAMROCK = "Top100Glamrock",
   BESTER_SONG = "Top100BesterSong",
+  WEIHNACHT = "Top100Weihnachten",
 }
 
 const getUrlsForCategory = (day: string, month: string, year: string): Array<string> => {
@@ -95,6 +96,11 @@ playlistPages.set(Categories.SCHAUSPIELERINNEN, [
  "https://www.radioeins.de/programm/sendungen/sendungen/376/2608/260802_sondersendung_32557.htm/musiktitel=true.html",
  "https://www.radioeins.de/programm/sendungen/sendungen/377/2608/260802_sondersendung_32558.htm/musiktitel=true.html",
  "https://www.radioeins.de/programm/sendungen/sendungen/378/2608/260802_sondersendung_32559.htm/musiktitel=true.html",
+]);
+playlistPages.set(Categories.WEIHNACHT, [
+  "https://www.radioeins.de/programm/sendungen/sendungen/376/2612/261225_sondersendung_34020.htm/musiktitel=true.html",
+  "https://www.radioeins.de/programm/sendungen/sendungen/377/2612/261225_sondersendung_34021.htm/musiktitel=true.html",
+  "https://www.radioeins.de/programm/sendungen/sendungen/378/2612/261225_sondersendung_34022.html",
 ]);
 playlistPages.set(Categories.GLAMROCK, [
   "https://www.radioeins.de/programm/sendungen/sendungen/376/2608/260809_sondersendung_32625.htm/musiktitel=true.html",
