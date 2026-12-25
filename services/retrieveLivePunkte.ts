@@ -99,8 +99,7 @@ playlistPages.set(Categories.SCHAUSPIELERINNEN, [
 ]);
 playlistPages.set(Categories.WEIHNACHT, [
   "https://www.radioeins.de/programm/sendungen/sendungen/376/2612/261225_sondersendung_34020.htm/musiktitel=true.html",
-  "https://www.radioeins.de/programm/sendungen/sendungen/377/2612/261225_sondersendung_34021.htm/musiktitel=true.html",
-  "https://www.radioeins.de/programm/sendungen/sendungen/378/2612/261225_sondersendung_34022.htm/musiktitel=true.html",
+  "https://www.radioeins.de/programm/sendungen/sendungen/377/2612/261225_sondersendung_34021.htm/musiktitel=true.html", "https://www.radioeins.de/programm/sendungen/sendungen/378/2612/261225_sondersendung_34022.htm/musiktitel=true.html",
 ]);
 playlistPages.set(Categories.GLAMROCK, [
   "https://www.radioeins.de/programm/sendungen/sendungen/376/2608/260809_sondersendung_32625.htm/musiktitel=true.html",
